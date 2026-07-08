@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>単価増を乗り越える価値創造のステップ論理図</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-main: #333333;
+            --text-sub: #666666;
+            --problem-bg: #ffffff;
+            --problem-border: #cbd5e1;
+            --warning-color: #e11d48;
+            --solution-bg: #0f172a;
+            --solution-card: #1e293b;
+            --accent-blue: #0284c7;
+            --accent-gold: #f59e0b;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ヘッダー */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .header h1 {
+            font-size: 26px;
+            color: #0f172a;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .header p {
+            color: var(--text-sub);
+            font-size: 15px;
+        }
+
+        /* ステップカード共通 */
+        .step-card {
+            background: var(--problem-bg);
+            border: 1px solid var(--problem-border);
+            border-radius: 12px;
+            padding: 24px 30px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .step-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 8px 0;
+            color: #1e293b;
+        }
+
+        .step-desc {
+            font-size: 15px;
+            color: var(--text-sub);
+            margin: 0;
+        }
+
+        /* 矢印 */
+        .arrow {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 24px;
+            margin: 8px 0;
+        }
+        .arrow-text {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: bold;
+            display: block;
+            margin-top: -5px;
+        }
+
+        /* リスク（警告）スタイル */
+        .card-warning {
+            border-left: 6px solid var(--warning-color);
+            background-color: #fff1f2;
+        }
+        .card-warning .step-label {
+            background-color: #ffe4e6;
+            color: var(--warning-color);
+        }
+        .card-warning .step-title {
+            color: #be123c;
+        }
+
+        /* 転換ディバイダー */
+        .divider {
+            text-align: center;
+            margin: 40px 0 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 16px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        /* 解決策・ゴール（マリンブルースタイル） */
+        .card-solution {
+            background: var(--solution-card);
+            border: 1px solid #334155;
+            color: white;
+        }
+        .card-solution .step-label {
+            background-color: #0369a1;
+            color: white;
+        }
+        .card-solution .step-title {
+            color: #38bdf8;
+        }
+        .card-solution .step-desc {
+            color: #cbd5e1;
+        }
+
+        .card-goal {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+            border: 2px solid var(--accent-gold);
+            color: white;
+            text-align: center;
+            padding: 35px 30px;
+        }
+        .card-goal .step-label {
+            background-color: var(--accent-gold);
+            color: #000;
+            font-size: 13px;
+        }
+        .card-goal .step-title {
+            color: #f59e0b;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+        .card-goal .step-desc {
+            color: #f8fafc;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .highlight {
+            color: #fbbf24;
+            border-bottom: 1px dashed #fbbf24;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 600px) {
+            body { padding: 20px 10px; }
+            .step-card { padding: 18px 20px; }
+            .step-title { font-size: 16px; }
+            .card-goal .step-title { font-size: 19px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>単価増を乗り越える「価値創造」の論理モデル</h1>
+        <p>〜制度改正に伴う需要減少リスクを乗り越えるすり合わせのメカニズム〜</p>
+    </div>
+
+    <!-- 段階1 -->
+    <div class="step-card">
+        <span class="step-label">段階 1</span>
+        <h3 class="step-title">生産構造の壁（スケールメリットの限界）</h3>
+        <p class="step-desc">畑から醸造まで手作業で行う小規模ワイナリーは、大口返礼品（大手加工品等）のような「大量生産による製造コスト低減」が構造的に効かない。</p>
+    </div>
+
+    <div class="arrow">▼</div>
+
+    <!-- 段階2 -->
+    <div class="step-card">
+        <span class="step-label">段階 2</span>
+        <h3 class="step-title">制度・外部環境の直撃</h3>
+        <p class="step-desc">北海道からの送料やこだわり資材の価格が高騰する中、総務省による「経費率4割ルール」の厳格化を遵守しなければならない。</p>
+    </div>
+
+    <div class="arrow">
+        ▼<br>
+        <span class="arrow-text">収支とルールを厳格に守るためには…</span>
+    </div>
+
+    <!-- 段階3 -->
+    <div class="step-card">
+        <span class="step-label">段階 3</span>
+        <h3 class="step-title">寄附金額の引き上げ（単価増）の不可避化</h3>
+        <p class="step-desc">単価を据え置くことは赤字やルール違反につながるため構造的に不可能であり、返礼品の寄附金額を適正水準へ引き上げざるを得ない。</p>
+    </div>
+
+    <div class="arrow">
+        ▼<br>
+        <span class="arrow-text">しかし、従来の「お得感」のまま単価を上げると…</span>
+    </div>
+
+    <!-- 段階4 -->
+    <div class="step-card card-warning">
+        <span class="step-label">段階 4 【直面する課題】</span>
+        <h3 class="step-title">需要減少・寄附者離脱のリスク</h3>
+        <p class="step-desc">コスパや安さを重視する層にとって「割高感」が生じ、他の有名返礼品と比較されて売れなくなる懸念がある。</p>
+    </div>
+
+    <!-- 解決策への転換ディバイダー -->
+    <div class="divider">
+        ★ どうやってこの危機を乗り越えるか？ 本研究の提案モデル ▼
+    </div>
+
+    <!-- 解決策（Step 1 & 2 凝縮） -->
+    <div class="step-card card-solution">
+        <span class="step-label">解決策（ソリューション）</span>
+        <h3 class="step-title">すり合わせによる「新たな付加価値」の発見と組み込み</h3>
+        <p class="step-desc">
+            「すりあわせキャンバス」と「魅力度チェック」を活用して業務上の摩擦を解消。<br>
+            生産者自身も気づいていなかった強み（<strong style="color:#38bdf8;">ソムリエの知見によるペアリング提案</strong>や<strong style="color:#38bdf8;">記念アート等のソフト資源</strong>）を明確化し、返礼品の価値として組み込む。
+        </p>
+    </div>
+
+    <div class="arrow" style="color: #0284c7;">▼</div>
+
+    <!-- ゴール -->
+    <div class="step-card card-goal">
+        <span class="step-label">目指す到達点（GOAL）</span>
+        <h3 class="step-title">価格を上回る「確かな納得感と共感」の実現</h3>
+        <p class="step-desc">
+            単なる価格競争や安売りから完全に脱却。<br>
+            寄附金額を上げたとしても <span class="highlight">「この品質と想いなら応援したい」</span> という深い納得感を生み出し、<br>
+            高単価帯でも需要をキープして選ばれ続ける持続可能なモデルを構築する！
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
